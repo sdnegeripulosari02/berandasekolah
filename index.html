@@ -7,6 +7,202 @@
   <meta name="theme-color" content="#123b63">
   <title>SD Negeri Pulosari 2 | Sekolah Dasar</title>
   <style>
+    .school-map {
+  margin-top: 35px;
+}
+
+.school-map h3 {
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.school-map iframe {
+  display: block;
+  width: 40%;
+}
+
+.school-map p {
+  margin-top: 12px;
+  color: var(--blue);
+  font-weight: 700;
+}
+    .gallery-track {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.gallery-track img {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  cursor: grab;
+}
+    .brand-logo-button {
+  position: relative;
+  display: inline-flex;
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  flex: 0 0 65px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.brand-logo-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.logo-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.logo-lightbox.active {
+  display: flex;
+}
+
+.logo-lightbox img {
+  width: 400px;
+  max-width: 100vw;
+  max-height: 90vh;
+  object-fit: contain;
+  background: rgb(190, 203, 237);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+.logo-lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+}
+    .brand-mark {
+  width: 80px !important;
+  height: 80px !important;
+  min-width: 80px !important;
+  min-height: 80px !important;
+  flex: 0 0 80px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.brand-mark img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+    .news-image img {
+  cursor: zoom-in;
+}
+.photo-lightbox {
+  display: none;
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.photo-lightbox.active {
+  display: flex;
+}
+
+.photo-lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.photo-lightbox button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 38px;
+  cursor: pointer;
+}
+  .news-image {
+  height: 220px;
+  width: 100%;
+  overflow: hidden;
+  background: #eaf1f7;
+}
+
+.news-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  display: block;
+  position: relative;
+  background: #eaf1f7;
+}
+
+.news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  position: static;
+}
+
+.news-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 22px;
+  background: #ffffff;
+  overflow: visible;
+  z-index: 1;
+}
+
+.news-body h3 {
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.news-body p {
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+    .school-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
     :root{
       --navy:#123b63;--blue:#1769aa;--sky:#eaf4fc;--gold:#f2b544;
       --ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--white:#fff;
@@ -20,14 +216,53 @@
     .container{width:min(1140px,calc(100% - 40px));margin:auto}
     .topbar{background:#0c2c4b;color:#dce9f5;font-size:.83rem;padding:8px 0}
     .topbar .container{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav-wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:linear-gradient(rgba(10,38,63,.55),rgba(10,38,63,.55)),url('upacara.jpg') center 60%/cover no-repeat;
+  border-bottom:1px solid rgba(255,255,255,.2);
+}
+    .nav-wrap{height:170px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;min-width:230px}
-    .brand-mark{width:46px;height:46px;border-radius:14px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;letter-spacing:-1px}
-    .brand strong{display:block;color:var(--navy);font-size:.98rem;line-height:1.25}
-    .brand small{display:block;color:var(--muted);font-size:.75rem}
-    .nav-links{display:flex;align-items:center;gap:24px;font-size:.9rem;font-weight:650}
-    .nav-links a{color:#334155;transition:.2s}
+    .brand-mark {
+  width: 65px;
+  height: 65px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+    .brand strong{display:block;color:white;font-size:.98rem;line-height:1.25}
+.brand small{display:block;color:#e2edf7;font-size:.75rem}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  font-size:.9rem;
+  font-weight:650;
+  white-space:nowrap;
+}
+
+.nav-links a{
+  color:white;
+  transition:.2s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
     .nav-links a:hover{color:var(--blue)}
     .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 19px;background:var(--blue);color:white;font-weight:700;cursor:pointer;transition:.2s}
     .nav-cta:hover,.btn:hover{background:var(--navy);transform:translateY(-1px)}
@@ -72,13 +307,90 @@
     .card-icon{width:48px;height:48px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:1.45rem;margin-bottom:17px}
     .card h3{color:var(--navy);font-size:1.08rem;margin-bottom:8px}
     .card p{font-size:.91rem;color:var(--muted)}
-    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .news-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white}
-    .news-image{height:165px;background:linear-gradient(135deg,#dcecf8,#b8d5eb);display:grid;place-items:center;font-size:3rem}
-    .news-body{padding:20px}
-    .news-meta{font-size:.76rem;color:var(--blue);font-weight:750;margin-bottom:8px}
-    .news-body h3{font-size:1.04rem;color:var(--navy);line-height:1.4;margin-bottom:8px}
-    .news-body p{font-size:.88rem;color:var(--muted)}
+    .news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.news-image {
+  width: 100%;
+  height: 220px;
+  flex: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf1f7;
+  font-size: 3rem;
+}
+
+.news-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.news-body {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  padding: 22px;
+  background: #ffffff;
+  overflow: visible;
+}
+
+.news-meta {
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.news-body h3 {
+  font-size: 19px;
+  color: var(--navy);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.news-body p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 850px) {
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-image {
+    height: 230px;
+  }
+}
     .announcement{background:var(--navy);color:white;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
     .announcement p{color:#d7e5f1;margin-top:7px}
     .announcement .btn{white-space:nowrap;background:var(--gold);color:#18324b}
@@ -101,8 +413,110 @@
     .footer-links{display:flex;gap:18px;font-size:.85rem}
     .toast{position:fixed;bottom:22px;right:22px;background:#123b63;color:white;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:50}
     .toast.show{opacity:1;transform:translateY(0)}
+.program-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.program-card.active {
+  border-color: var(--blue);
+  box-shadow: var(--shadow);
+}
+
+.program-gallery {
+  margin-top: 28px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.program-gallery[hidden] {
+  display: none;
+}
+
+.program-gallery h3 {
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.program-gallery p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 18px;
+}
+
+.gallery-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track img {
+  flex: 0 0 80%;
+  width: 80%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.gallery-arrow {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.gallery-arrow:hover {
+  background: var(--blue);
+}
+
+@media (min-width: 700px) {
+  .gallery-track img {
+    flex-basis: 48%;
+    width: 48%;
+  }
+}
+
+@media (max-width: 560px) {
+  .program-gallery {
+    padding: 16px;
+  }
+
+  .gallery-track img {
+    height: 210px;
+  }
+
+  .gallery-arrow {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
     @media(max-width:850px){
-      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:16px}
+      .nav-links{display:none;position:absolute;top:130px;left:0;right:0;background:rgba(10,38,63,.96);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:16px}
       .nav-links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
       .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
       .hero{padding:66px 0}.hero-card{max-width:520px}
@@ -121,14 +535,23 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="container"><span>SD NEGERI PULOSARI 2</span><span>Dusun Pulonasir, Desa Pulosari, Kecamatan Bareng, Kabupaten Jombang</span></div>
+    <div class="container"><span></span></div>
   </div>
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#beranda" aria-label="Beranda SD Negeri Pulosari 2">
-        <div class="brand-mark">P2</div><div><strong>SD NEGERI PULOSARI 2</strong><small>Sekolah Dasar Negeri</small></div>
-      </a>
-      <nav class="nav-links" id="navLinks">
+      <div class="brand">
+  <button type="button"
+          class="brand-logo-button"
+          onclick="openLogo()">
+    <img src="logo-sekolah.png" alt="Logo SD Negeri Pulosari 2">
+  </button>
+
+  <a class="brand-text" href="#beranda">
+    <strong>SD NEGERI PULOSARI 2</strong>
+    <small>Sekolah Dasar Negeri</small>
+  </a>
+</div>
+<nav class="nav-links" id="navLinks">
         <a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#program">Program</a><a href="#berita">Berita</a><a href="#kontak">Kontak</a>
       </nav>
       <a class="nav-cta" href="#kontak">Hubungi Sekolah ↗</a>
@@ -142,11 +565,11 @@
         <div>
           <span class="eyebrow">✦ Pendidikan • Karakter • Prestasi</span>
           <h1>Tempat Bertumbuh, Belajar, dan Meraih Masa Depan.</h1>
-          <p>Selamat datang di website SD Negeri Pulosari 2. Kami berkomitmen menghadirkan lingkungan belajar yang aman, aktif, dan mendukung perkembangan setiap peserta didik.</p>
+          <p>Selamat datang di SD Negeri Pulosari 2. Kami berkomitmen menghadirkan lingkungan belajar yang aman, aktif, dan mendukung perkembangan setiap peserta didik.</p>
           <div class="hero-actions"><a class="btn btn-gold" href="#profil">Jelajahi Sekolah →</a><a class="btn btn-outline" href="#berita">Lihat Informasi</a></div>
         </div>
         <div class="hero-card">
-          <div class="symbol">🏫</div><h3>Belajar dengan Semangat</h3>
+          <div class="symbol"></div><h3>Belajar dengan Semangat</h3>
           <p>Membangun pengetahuan, karakter, kreativitas, dan kepedulian melalui kegiatan pembelajaran di sekolah.</p>
           <div class="hero-stats">
             <div class="stat"><strong>6</strong><span>Jenjang kelas</span></div>
@@ -159,7 +582,9 @@
 
     <section id="profil">
       <div class="container about-grid">
-        <div class="about-visual"><div class="school-icon">🏫</div><div class="visual-tag">SD Negeri Pulosari 2</div></div>
+        <div class="about-visual">
+  <img src="sekolah.jpg" alt="Tampak depan SD Negeri Pulosari 2" class="school-photo">
+</div>
         <div class="about-copy">
           <span class="kicker">Profil sekolah</span><h2 class="section-title" style="font-size:2.1rem;line-height:1.2;color:var(--navy);margin:9px 0 14px">Mengenal SD Negeri Pulosari 2</h2>
           <p>SD Negeri Pulosari 2 merupakan satuan pendidikan dasar yang berada di wilayah Kecamatan Bareng, Kabupaten Jombang, Provinsi Jawa Timur.</p>
@@ -167,7 +592,7 @@
           <div class="info-list">
             <div class="info-item"><b>Nama Sekolah</b>SD Negeri Pulosari 2</div>
             <div class="info-item"><b>Jenjang</b>Sekolah Dasar (SD)</div>
-            <div class="info-item"><b>Alamat</b>Dusun Pulonasir, Desa Pulosari</div>
+            <div class="info-item"><b>Alamat</b>Dusun Pulonasir, Desa Pulosari, Kode Pos 61474</div>
             <div class="info-item"><b>Kecamatan / Kabupaten</b>Bareng / Jombang</div>
           </div>
         </div>
@@ -176,26 +601,69 @@
 
     <section class="soft" id="program">
       <div class="container">
-        <div class="section-head"><span class="kicker">Layanan dan kegiatan</span><h2>Ruang untuk Mengembangkan Potensi</h2><p>Program berikut merupakan contoh susunan informasi website. Sesuaikan dengan kegiatan dan layanan yang benar-benar dilaksanakan sekolah.</p></div>
+        <div class="section-head"><span class="kicker">Layanan dan kegiatan</span><h2>Ruang untuk Mengembangkan Potensi</h2><p>Berikut merupakan susunan informasi kegiatan dan layanan yang dilaksanakan sekolah.</p></div>
         <div class="cards">
-          <article class="card"><div class="card-icon">📚</div><h3>Pembelajaran</h3><p>Kegiatan belajar mengajar yang mendorong kemampuan literasi, numerasi, kreativitas, dan berpikir kritis.</p></article>
-          <article class="card"><div class="card-icon">🏅</div><h3>Pengembangan Prestasi</h3><p>Wadah pengembangan minat dan bakat peserta didik melalui kegiatan akademik maupun nonakademik.</p></article>
-          <article class="card"><div class="card-icon">🤝</div><h3>Pendidikan Karakter</h3><p>Membiasakan sikap disiplin, tanggung jawab, gotong royong, sopan santun, dan kepedulian.</p></article>
-          <article class="card"><div class="card-icon">🌱</div><h3>Lingkungan Sekolah</h3><p>Mendorong kebersihan, kesehatan, keamanan, dan kepedulian terhadap lingkungan sekitar.</p></article>
-          <article class="card"><div class="card-icon">💻</div><h3>Literasi Digital</h3><p>Mengenalkan pemanfaatan teknologi secara bijak, aman, dan sesuai kebutuhan pembelajaran.</p></article>
-          <article class="card"><div class="card-icon">👨‍👩‍👧</div><h3>Kemitraan Orang Tua</h3><p>Membangun komunikasi dan kerja sama antara sekolah, keluarga, dan masyarakat.</p></article>
+          <button class="card program-card" data-program="pembelajaran" type="button">
+  <div class="card-icon">📚</div>
+  <h3>Pembelajaran</h3>
+  <p>Kegiatan belajar mengajar yang mendorong kemampuan literasi, numerasi, kreativitas, dan berpikir kritis.</p>
+</button>
+
+<button class="card program-card" data-program="prestasi" type="button">
+  <div class="card-icon">🏅</div>
+  <h3>Pengembangan Prestasi</h3>
+  <p>Wadah pengembangan minat dan bakat peserta didik melalui kegiatan akademik maupun nonakademik.</p>
+</button>
+
+<button class="card program-card" data-program="karakter" type="button">
+  <div class="card-icon">🤝</div>
+  <h3>Pendidikan Karakter</h3>
+  <p>Membiasakan sikap disiplin, tanggung jawab, gotong royong, sopan santun, dan kepedulian.</p>
+</button>
+
+<button class="card program-card" data-program="lingkungan" type="button">
+  <div class="card-icon">🌱</div>
+  <h3>Lingkungan Sekolah</h3>
+  <p>Mendorong kebersihan, kesehatan, keamanan, dan kepedulian terhadap lingkungan sekitar.</p>
+</button>
+
+<button class="card program-card" data-program="digital" type="button">
+  <div class="card-icon">💻</div>
+  <h3>Literasi Digital</h3>
+  <p>Mengenalkan pemanfaatan teknologi secara bijak, aman, dan sesuai kebutuhan pembelajaran.</p>
+</button>
+
+<button class="card program-card" data-program="kemitraan" type="button">
+  <div class="card-icon">👨‍👩‍👧</div>
+  <h3>Kemitraan Orang Tua</h3>
+  <p>Membangun komunikasi dan kerja sama antara sekolah, keluarga, dan masyarakat.</p>
+</button>
         </div>
+<div class="program-gallery" id="programGallery" hidden>
+  <h3 id="galleryTitle">Galeri Kegiatan</h3>
+  <p id="galleryDescription">Dokumentasi kegiatan sekolah.</p>
+
+  <div class="gallery-slider">
+    <button class="gallery-arrow" id="galleryPrev" type="button">
+      ❮
+    </button>
+
+    <div class="gallery-track" id="galleryTrack"></div>
+
+    <button class="gallery-arrow" id="galleryNext" type="button">
+      ❯
+    </button>
+  </div>
+</div>
       </div>
     </section>
 
     <section id="berita">
       <div class="container">
-        <div class="section-head"><span class="kicker">Informasi sekolah</span><h2>Berita dan Pengumuman</h2><p>Publikasikan informasi terbaru agar mudah diakses oleh orang tua dan masyarakat.</p></div>
-        <div class="news-grid">
-          <article class="news-card"><div class="news-image">📢</div><div class="news-body"><div class="news-meta">PENGUMUMAN • 13 NOVEMBER 2026</div><h3>Informasi dan Agenda Sekolah</h3><p>Tambahkan pengumuman resmi sekolah, jadwal kegiatan, atau informasi penting untuk orang tua.</p></div></article>
-          <article class="news-card"><div class="news-image">🎒</div><div class="news-body"><div class="news-meta">KEGIATAN SEKOLAH</div><h3>Kegiatan Pembelajaran Peserta Didik</h3><p>Dokumentasikan kegiatan pembelajaran dan aktivitas positif peserta didik di sekolah.</p></div></article>
-          <article class="news-card"><div class="news-image">🌟</div><div class="news-body"><div class="news-meta">PRESTASI</div><h3>Apresiasi dan Prestasi Siswa</h3><p>Bagikan pencapaian peserta didik sebagai bentuk apresiasi dan motivasi bersama.</p></div></article>
-        </div>
+        <div class="section-head"><span class="kicker">Informasi sekolah</span><h2>Berita dan Pengumuman</h2><p>Informasi apabila kurang jelas bisa langsung hubungi kami melalui form tersedia.</p></div>
+        <div class="news-grid" id="newsGrid">
+  <p>Memuat berita sekolah...</p>
+</div>
       </div>
     </section>
 
@@ -210,20 +678,24 @@
 
     <section id="kontak">
       <div class="container">
-        <div class="section-head"><span class="kicker">Hubungi kami</span><h2>Kontak SD Negeri Pulosari 2</h2><p>Gunakan informasi alamat sekolah berikut. Tambahkan nomor telepon dan email resmi setelah diverifikasi.</p></div>
+        <div class="section-head"><span class="kicker">Hubungi kami</span><h2>Kontak SD Negeri Pulosari 2</h2></div>
         <div class="contact-grid">
           <div class="contact-info">
-            <h3>Informasi Sekolah</h3><p>Untuk keperluan administrasi dan informasi pendidikan, silakan menghubungi sekolah melalui saluran resmi.</p>
+            <h3>Informasi Sekolah</h3><p>Untuk keperluan informasi pendidikan dan saran silakan hubungi kami di form yang tersedia, balasan form akan kami kirim melalui Gmail.</p>
             <div class="contact-line"><b>ALAMAT</b>Dusun Pulonasir, Desa Pulosari, Kecamatan Bareng, Kabupaten Jombang, Jawa Timur 61474</div>
-            <div class="contact-line"><b>EMAIL</b>Tambahkan email resmi sekolah</div>
-            <div class="contact-line"><b>TELEPON</b>Tambahkan nomor telepon resmi sekolah</div>
+            <div class="contact-line"><b>EMAIL</b>sdnegeripulosari02@Gmail.com</div>
+            <div class="contact-line"><b>TELEPON</b>082228242685</div>
           </div>
           <form id="contactForm">
             <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" placeholder="Nama lengkap" required></div>
             <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="nama@email.com" required></div>
             <div class="field"><label for="pesan">Pesan</label><textarea id="pesan" name="pesan" placeholder="Tuliskan pesan atau pertanyaan..." required></textarea></div>
+            <div class="field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+              <label for="website">Jangan isi bagian ini</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <button class="btn" type="submit">Kirim Pesan</button>
-            <p class="form-note">Formulir ini masih berupa tampilan demo dan belum mengirim data ke server atau email sekolah.</p>
+            <p class="form-note">Pesan akan diteruskan ke Gmail Anda setelah berhasil mengirim pesan.</p>
           </form>
         </div>
       </div>
@@ -232,7 +704,7 @@
 
   <footer>
     <div class="container footer-row">
-      <div><strong>SD NEGERI PULOSARI 2</strong><br><small>Website informasi resmi sekolah</small></div>
+      <div><strong>SD NEGERI PULOSARI 2</strong><br><small>Website resmi sekolah sebagai profil, informasi, program, publikasi, dan layanan sekolah.</small></div>
       <div class="footer-links"><a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#kontak">Kontak</a></div>
       <small>© <span id="year"></span> SD Negeri Pulosari 2. Hak cipta dilindungi.</small>
     </div>
@@ -240,42 +712,311 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Menu navigasi untuk perangkat mobile
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
 
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.textContent = isOpen ? '✕' : '☰';
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuBtn.textContent = isOpen ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+ 
+  const SCRIPT_URL =
+    'https://script.google.com/macros/s/AKfycbx1hESSFmmN2k68YUJTumIZz5eI7uCekgr6lWdyyNHyoXkIxNgWEdW_u_HuT1G5Pryz/exec';
+
+  const contactForm = document.getElementById('contactForm');
+  const toast = document.getElementById('toast');
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 8000);
+  }
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    const button = contactForm.querySelector(
+      'button[type="submit"]'
+    );
+
+    const originalText = button.textContent;
+
+    const formData = new FormData(contactForm);
+
+    const params = new URLSearchParams();
+
+    params.append('nama', formData.get('nama') || '');
+    params.append('email', formData.get('email') || '');
+    params.append('pesan', formData.get('pesan') || '');
+    params.append('website', formData.get('website') || '');
+
+    button.disabled = true;
+    button.textContent = 'Mengirim...';
+
+    let iframe = document.getElementById('formResponseFrame');
+
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.name = 'formResponseFrame';
+      iframe.id = 'formResponseFrame';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+    }
+
+    const hiddenForm = document.createElement('form');
+    hiddenForm.method = 'POST';
+    hiddenForm.action = SCRIPT_URL;
+    hiddenForm.target = 'formResponseFrame';
+    hiddenForm.style.display = 'none';
+
+    params.forEach((value, key) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      hiddenForm.appendChild(input);
     });
 
-    // Tutup menu setelah pengguna memilih salah satu tautan
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = '☰';
-      });
-    });
+    document.body.appendChild(hiddenForm);
 
-    // Tahun footer otomatis mengikuti tahun perangkat
-    document.getElementById('year').textContent = new Date().getFullYear();
+    try {
+      hiddenForm.submit();
 
-    // Form demo: validasi sisi browser, belum mengirim ke server
-    const contactForm = document.getElementById('contactForm');
-    const toast = document.getElementById('toast');
+      showToast(
+        'Pesan telah dikirim. Kami akan segera membalas melalui Gmail Anda'
+      );
 
-    contactForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!contactForm.reportValidity()) return;
-
-      toast.textContent = 'Formulir berhasil divalidasi. Hubungkan ke backend untuk mengirim pesan.';
-      toast.classList.add('show');
       contactForm.reset();
 
-      window.setTimeout(() => toast.classList.remove('show'), 4500);
+    } catch (error) {
+      console.error(error);
+      showToast('Pengiriman gagal. Silakan coba kembali.');
+
+    } finally {
+      setTimeout(() => {
+        button.disabled = false;
+        button.textContent = originalText;
+        hiddenForm.remove();
+      }, 2000);
+    }
+  });
+
+const programPhotos = {
+  pembelajaran: {
+    title: 'Galeri Pembelajaran',
+    description: 'Dokumentasi kegiatan belajar mengajar.',
+    photos: ['pembelajaran-1.jpg', 'pembelajaran-2.jpg', 'pembelajaran-3.jpg', 'pembelajaran-4.jpg', 'pembelajaran-5.jpg']
+  },
+  prestasi: {
+    title: 'Galeri Pengembangan Prestasi',
+    description: 'Dokumentasi prestasi siswa.',
+    photos: ['prestasi-1.jpg', 'prestasi-2.jpg', 'prestasi-3.jpg', 'prestasi-4.jpg', 'prestasi-5.jpg']
+  },
+  karakter: {
+    title: 'Galeri Pendidikan Karakter',
+    description: 'Dokumentasi kegiatan karakter siswa.',
+    photos: ['karakter-1.jpg', 'karakter-2.jpg','karakter-3.jpg','karakter-4.jpg','karakter-5.jpg']
+  },
+  lingkungan: {
+    title: 'Galeri Lingkungan Sekolah',
+    description: 'Dokumentasi lingkungan sekolah.',
+    photos: ['lingkungan-1.jpg', 'lingkungan-2.jpg', 'lingkungan-3.jpg', 'lingkungan-4.jpg', 'lingkungan-5.jpg']
+  },
+  digital: {
+    title: 'Galeri Literasi Digital',
+    description: 'Dokumentasi kegiatan literasi digital.',
+    photos: ['digital-1.jpg', 'digital-2.jpg']
+  },
+  kemitraan: {
+    title: 'Galeri Kemitraan Orang Tua',
+    description: 'Dokumentasi kerja sama sekolah dan orang tua.',
+    photos: ['kemitraan-1.jpg', 'kemitraan-2.jpg']
+  }
+};
+
+const programCards = document.querySelectorAll('.program-card');
+const programGallery = document.getElementById('programGallery');
+const galleryTitle = document.getElementById('galleryTitle');
+const galleryDescription = document.getElementById('galleryDescription');
+const galleryTrack = document.getElementById('galleryTrack');
+
+programCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const category = card.dataset.program;
+    const selected = programPhotos[category];
+
+    if (!selected) return;
+
+    if (card.classList.contains('active')) {
+      card.classList.remove('active');
+      programGallery.hidden = true;
+      return;
+    }
+
+    programCards.forEach(item => item.classList.remove('active'));
+    card.classList.add('active');
+
+    galleryTitle.textContent = selected.title;
+    galleryDescription.textContent = selected.description;
+    galleryTrack.innerHTML = '';
+
+    selected.photos.forEach((photo, index) => {
+      const img = document.createElement('img');
+      img.src = photo;
+      img.alt = selected.title + ' - Foto ' + (index + 1);
+      img.loading = 'lazy';
+      galleryTrack.appendChild(img);
     });
-  </script>
+
+    programGallery.hidden = false;
+    galleryTrack.scrollLeft = 0;
+
+    programGallery.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest'
+    });
+  });
+});
+
+function geserGaleri(arah) {
+  const foto = galleryTrack.querySelector('img');
+
+  if (!foto) return;
+
+  const jarak = foto.getBoundingClientRect().width + 14;
+
+  galleryTrack.scrollBy({
+    left: arah * jarak,
+    behavior: 'smooth'
+  });
+}
+
+document.getElementById('galleryPrev').addEventListener('click', () => {
+  geserGaleri(-1);
+});
+
+document.getElementById('galleryNext').addEventListener('click', () => {
+  geserGaleri(1);
+});
+const NEWS_API_URL = "https://script.google.com/macros/s/AKfycbzIZEcdNZ8FAAvUEsE3u6JhY_af0Q434KvCZW_8_XHvPlFLjtkuT61GkGlNn1omfJar/exec";
+
+async function loadNews() {
+  const newsGrid = document.getElementById("newsGrid");
+
+  if (!newsGrid) return;
+
+  try {
+    const response = await fetch(NEWS_API_URL);
+    const berita = await response.json();
+
+    if (!Array.isArray(berita) || berita.length === 0) {
+      newsGrid.innerHTML = "<p>Belum ada berita sekolah.</p>";
+      return;
+    }
+
+    newsGrid.innerHTML = berita.map(function(item) {
+  let foto = "📢";
+
+  if (item.foto) {
+    foto = '<img src="' + escapeNews(item.foto) +
+  '" alt="' + escapeNews(item.judul) +
+  '" onclick="openPhoto(this.src)">';
+  }
+
+  return '<article class="news-card">' +
+    '<div class="news-image">' + foto + '</div>' +
+    '<div class="news-body">' +
+    '<div class="news-meta">' +
+    escapeNews(item.kategori || "INFORMASI SEKOLAH") +
+    '</div>' +
+    '<h3>' + escapeNews(item.judul || "") + '</h3>' +
+    '<p>' + escapeNews(item.isi || "") + '</p>' +
+    '</div>' +
+    '</article>';
+}).join("");
+
+  } catch (error) {
+    console.error("Berita gagal dimuat:", error);
+    newsGrid.innerHTML = "<p>Berita belum dapat dimuat.</p>";
+  }
+}
+
+function escapeNews(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+loadNews();
+function openPhoto(src) {
+  const lightbox = document.getElementById("photoLightbox");
+  const image = document.getElementById("lightboxImage");
+
+  image.src = src;
+  lightbox.classList.add("active");
+}
+
+function closePhoto() {
+  const lightbox = document.getElementById("photoLightbox");
+  const image = document.getElementById("lightboxImage");
+
+  lightbox.classList.remove("active");
+  image.src = "";
+}
+
+document.getElementById("photoLightbox").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closePhoto();
+  }
+});
+function openLogo() {
+  const logo = document.getElementById("logoLightbox");
+
+  if (logo) {
+    logo.classList.add("active");
+  }
+}
+
+function closeLogo() {
+  const logo = document.getElementById("logoLightbox");
+
+  if (logo) {
+    logo.classList.remove("active");
+  }
+}
+</script>
+<div class="photo-lightbox" id="photoLightbox">
+  <button onclick="closePhoto()" aria-label="Tutup">&times;</button>
+  <img id="lightboxImage" src="" alt="Foto diperbesar">
+</div>
+
+<div class="logo-lightbox" id="logoLightbox" onclick="closeLogo()">
+  <button type="button" onclick="closeLogo()">&times;</button>
+  <img src="logo-sekolah.png"
+       alt="Logo SD Negeri Pulosari 2"
+       onclick="event.stopPropagation()">
+</div>
+
 </body>
 </html>
